@@ -1,0 +1,18 @@
+name: CI
+
+on:
+  push:
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v7
+      - run: sudo apt-get update && sudo apt-get install -y libopenmpi-dev openmpi-bin
+      - run: make all mpi
+      - run: ./bin/contador_sequencial && ./bin/contador_openmp
+      - run: mpirun --oversubscribe -np 2 ./bin/calcula_fatorial_mpi

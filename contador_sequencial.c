@@ -10,7 +10,7 @@ int qtd_word[30];
 char keywords[50][100] = {"jesus", "deus", "temor", "senhor", "pastor", "não tema", "amigo", "montanha",
                           "rei", "desculpa", "dia", "pecado", "tempo", "mora", "amo", "serpente", "homem",
                           "ele", "vai", "decepcionado", "eu", "vida", "rosa", "livro", "interessante",
-                          "bastismo", "mundo", "flor", "estrela", "noite", };
+                          "batismo", "mundo", "flor", "estrela", "noite", };
 
 int counter(char *line, char *word) {
 
@@ -30,14 +30,14 @@ int counter(char *line, char *word) {
     return qtd;
 }
 
-void main() {
+int main(int argc, char **argv) {
     char *buffer = 0;
     long size;
 
     struct timeval t1, t2;
     gettimeofday(&t1, NULL);
 
-   FILE *file = fopen("/home/gbl/Projects/paralela/biblia-em-txt-lowercase.txt", "rb");
+   FILE *file = fopen(argc > 1 ? argv[1] : "biblia-em-txt-lowercase.txt", "rb");
 
     if (file) {
         fseek(file, 0, SEEK_END);

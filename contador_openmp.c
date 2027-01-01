@@ -30,14 +30,14 @@ int counter(char *line, char *word) {
     return qtd;
 }
 
-void main() {
+int main(int argc, char **argv) {
     char *buffer = 0;
     long size;
 
     struct timeval t1, t2;
     gettimeofday(&t1, NULL);
 
-    FILE *file = fopen("/home/gbl/Projects/paralela/biblia-em-txt-lowercase.txt", "rb");
+    FILE *file = fopen(argc > 1 ? argv[1] : "biblia-em-txt-lowercase.txt", "rb");
 
     if (file) {
         fseek(file, 0, SEEK_END);

@@ -20,7 +20,7 @@ void fatorial(int n)
 
     // Apply simple factorial formula n! = 1 * 2 * 3 * 4...*n
     for (int x=2; x<=n; x++)
-        res_size = multiply(x, res, res_size);
+        res_size = multiplicar(x, res, res_size);
 
     printf("Factorial of given number is \n");
     for (int i=res_size-1; i>=0; i--)
@@ -63,6 +63,6 @@ int multiplicar(int x, int res[], int res_size)
 // Driver program
 int main()
 {
-    factorial(3);
+    fatorial(3);
     return 0;
 }
